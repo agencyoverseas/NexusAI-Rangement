@@ -1,23 +1,19 @@
 # NexusAI Rangement — by NexusAI Agency
 
-**v2 : interface tableau de bord (noir + magenta), 5 onglets : Accueil · Ranger · Doublons · Historique · Réglages.**
+**v3 : 5 onglets — Accueil · Nettoyer · Applis · Fichiers · Plus.** Android 11+ (toutes marques).
 
-Appli Android (11+) qui range le téléphone :
-- **Musique** (dossier Music) : par genre — Bouyon, Dancehall, Kompa, Zouk, Rap FR, Rap US, Soca, Latino - Funk, Afro, Variété FR, Divers, A classer.
-- **Photos & vidéos** (DCIM, Pictures) : par année puis mois (ex. `DCIM/2024/03-Mars`).
-- **Téléchargements** (Download) : par type (PDF, Word, Excel, PowerPoint, APK, Zip, Images, Audio, Vidéos, Autres).
-- **Fichiers en vrac** à la racine du téléphone : par type, dans `Documents rangés`.
-- Ou **un dossier précis**, rangé comme musique, photos ou documents.
+- **Nettoyer** : caches de toutes les applis, fichiers à 0 octet, dossiers vides, restes d'applis désinstallées, APK, journaux, miniatures, médias WhatsApp / Telegram / Snapchat. Analyse avec Pause / Annuler / arrière-plan.
+- **Doublons** : copies exactes (tout le téléphone), photos similaires, musique, photos floues et captures.
+- **« À supprimer »** : tout passe par une corbeille (NexusAI/.corbeille), restaurable à sa place d'origine, vidage auto réglable.
+- **Applis** : taille, dernière utilisation, RAM, batterie, permissions, sécurité (applis crackées / hors store / mouchards), bloquer en fond et au démarrage, geler, forcer l'arrêt, désinstaller avec sauvegarde APK dans NexusAI/Coffre et réinstallation.
+- **Boost RAM** rapide ou intelligent, Mode Jeu, boost auto au-delà d'un seuil, widget écran d'accueil.
+- **Fichiers** : explorateur avec sélection multiple, déplacer / copier (carte SD comprise), renommer, partager, recherche globale, coffre-fort à code, compression, rangement des captures, carte du stockage.
+- **Contrôle total sans root** grâce à Shizuku (installation guidée dans l'appli). Sans Shizuku : mode limité.
+- **Mises à jour** : l'appli vérifie le dépôt public `NexusAI-Rangement-releases` à l'ouverture et une fois par jour. Le message du commit = nouveautés affichées ; `[obligatoire]` dans le message force la mise à jour.
 
-Supprime les doublons (contenu identique, ou même artiste + titre + durée en gardant la meilleure qualité),
-les fichiers abîmés / incomplets et les fichiers vides. Rien n'est modifié avant d'appuyer sur **Appliquer**.
-Garde-fou : si plus de 5 % des sons paraissent abîmés, ils vont dans `_A_VERIFIER` au lieu d'être supprimés.
-
-Ne touche jamais : `Android/`, les dossiers d'applis, les dossiers de projets à la racine.
-
-## Construire l'APK
-Pousser ce dossier sur GitHub : l'action **Build APK NexusAI Rangement** fabrique l'APK et le publie
-dans l'onglet **Releases** du dépôt (fichier `NexusAI-Rangement.apk`, téléchargeable depuis le téléphone).
+## Publier une version
+Pousser sur `main` : l'action construit l'APK, crée la release `v3.0.N` ici, et la copie dans
+`NexusAI-Rangement-releases` si le secret `RELEASES_TOKEN` existe.
 
 ## Liste artistes → genres
 Modifiable dans l'appli (Réglages → Artistes & genres), une ligne par artiste : `Kim = Zouk`.

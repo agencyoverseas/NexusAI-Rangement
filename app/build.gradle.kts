@@ -3,6 +3,9 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// Numéro de version : donné par GitHub Actions (numéro du build), pour que l'appli sache s'il y a plus récent.
+val numeroBuild = (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toIntOrNull() ?: 0
+
 android {
     namespace = "fr.nexusai.rangement"
     compileSdk = 34
@@ -11,12 +14,19 @@ android {
         applicationId = "fr.nexusai.rangement"
         minSdk = 30
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 1000 + numeroBuild
+        versionName = "3.0.$numeroBuild"
+        // Dépôt public où l'appli cherche les mises à jour
+        buildConfigField("String", "DEPOT_MAJ", "\"agencyoverseas/NexusAI-Rangement-releases\"")
+        buildConfigField("String", "DEPOT_SECOURS", "\"agencyoverseas/NexusAI-Rangement\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     signingConfigs {
-        // Cle fixe incluse dans le projet : chaque nouvelle version s'installe par-dessus l'ancienne.
+        // Clé fixe incluse dans le projet : chaque nouvelle version s'installe par-dessus l'ancienne.
         create("nexusai") {
             storeFile = file("nexusai-rangement.keystore")
             storePassword = "nexusai2026"
@@ -42,4 +52,14 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+}
+
+dependencies {
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("dev.rikka.shizuku:api:13.1.5")
+    implementation("dev.rikka.shizuku:provider:13.1.5")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation("androidx.media3:media3-transformer:1.4.1")
+    implementation("androidx.media3:media3-effect:1.4.1")
+    implementation("androidx.media3:media3-common:1.4.1")
 }

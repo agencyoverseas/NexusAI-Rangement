@@ -207,3 +207,54 @@ class LogoN(ctx: Context, private val tailleDp: Int = 40, private val dore: Bool
         c.drawText("N", w / 2, w / 2 + pn.textSize * 0.36f, pn)
     }
 }
+
+/** Icônes au trait (dessinées, pas d'emoji), sur une grille de 24. */
+class Icone(ctx: Context, private val chemin: String, private val couleur: Int, private val tailleDp: Int = 24) : View(ctx) {
+    companion object {
+        const val ACCUEIL = "M3 11L12 4L21 11V20H15V14H9V20H3Z"
+        const val ETOILE = "M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"
+        const val APPLIS = "M4 4h7v7h-7zM13 4h7v7h-7zM4 13h7v7h-7zM13 13h7v7h-7z"
+        const val DOSSIER = "M3 6H9L11 8H21V19H3Z"
+        const val MENU = "M4 7h16M4 12h16M4 17h16"
+        const val RETOUR = "M15 5l-7 7 7 7"
+    }
+    private val d = ctx.resources.displayMetrics.density
+    private val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeWidth = 2f; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
+    }
+    private val forme: Path = analyser(chemin)
+
+    /** Mini lecteur de tracé SVG (M L H V Z, absolus et relatifs). */
+    private fun analyser(s: String): Path {
+        val p = Path()
+        val jetons = Regex("[MLHVZmlhvz]|-?[0-9]*\\.?[0-9]+").findAll(s).map { it.value }.toList()
+        var i = 0; var x = 0f; var y = 0f; var cmd = 'M'; var x0 = 0f; var y0 = 0f
+        fun nb(): Float = jetons[i++].toFloat()
+        while (i < jetons.size) {
+            val j = jetons[i]
+            if (j[0].isLetter()) { cmd = j[0]; i++; if (cmd == 'Z' || cmd == 'z') { p.close(); x = x0; y = y0 }; continue }
+            when (cmd) {
+                'M' -> { x = nb(); y = nb(); p.moveTo(x, y); x0 = x; y0 = y; cmd = 'L' }
+                'm' -> { x += nb(); y += nb(); p.moveTo(x, y); x0 = x; y0 = y; cmd = 'l' }
+                'L' -> { x = nb(); y = nb(); p.lineTo(x, y) }
+                'l' -> { x += nb(); y += nb(); p.lineTo(x, y) }
+                'H' -> { x = nb(); p.lineTo(x, y) }
+                'h' -> { x += nb(); p.lineTo(x, y) }
+                'V' -> { y = nb(); p.lineTo(x, y) }
+                'v' -> { y += nb(); p.lineTo(x, y) }
+                else -> i++
+            }
+        }
+        return p
+    }
+
+    override fun onMeasure(w: Int, h: Int) { val s = (tailleDp * d).toInt(); setMeasuredDimension(s, s) }
+
+    override fun onDraw(c: Canvas) {
+        p.color = couleur
+        val e = width / 24f
+        c.save(); c.scale(e, e)
+        c.drawPath(forme, p)
+        c.restore()
+    }
+}

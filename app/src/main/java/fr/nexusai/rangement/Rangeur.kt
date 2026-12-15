@@ -412,9 +412,8 @@ class Rangeur(private val artistes: Map<String, String>, private val exclus: Lis
             try {
                 when (a.type) {
                     Action.Type.SUPPRIMER -> {
-                        if (a.source.delete()) touches.add(a.source.path)
-                        val lrc = File(a.source.parentFile, a.source.nameWithoutExtension + ".lrc")
-                        if (lrc.exists() && EXT_AUDIO.contains(ext(a.source))) lrc.delete()
+                        // jamais d'effacement direct : le fichier part dans « À supprimer »
+                        if (Corbeille.envoyer(a.source, a.raison, Corbeille.RANGEMENT) > 0) touches.add(a.source.path)
                     }
                     Action.Type.DEPLACER, Action.Type.A_VERIFIER -> {
                         val d = a.destination ?: return@forEachIndexed

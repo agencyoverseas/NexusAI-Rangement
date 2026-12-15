@@ -19,12 +19,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # Le SDK Android est déjà installé sur les machines GitHub (ANDROID_HOME)
-      - name: Vérifier le SDK Android
-        run: |
-          echo "SDK = $ANDROID_HOME"
-          ls "$ANDROID_HOME/platforms"
-
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -40,9 +34,34 @@ jobs:
           name: NexusAI-Rangement-apk
           path: NexusAI-Rangement.apk
 
-      - name: Publier la version (APK téléchargeable depuis le téléphone)
+      # Le message du commit devient la liste des nouveautés affichée dans l'appli.
+      # Mettre [obligatoire] dans le message force la mise à jour.
+      - name: Notes de version
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -z "$MESSAGE" ]; then MESSAGE="Nouvelle version"; fi
+          printf '%s\n' "$MESSAGE" > notes.txt
+
+      - name: Publier dans ce dépôt (privé)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.${{ github.run_number }}
-          name: NexusAI Rangement v2.0.${{ github.run_number }}
+          tag_name: v3.0.${{ github.run_number }}
+          name: NexusAI Rangement v3.0.${{ github.run_number }}
+          body_path: notes.txt
           files: NexusAI-Rangement.apk
+
+      # Copie dans le dépôt public NexusAI-Rangement-releases : c'est là que l'appli cherche ses mises à jour.
+      # Nécessite le secret RELEASES_TOKEN (sinon l'étape est sautée).
+      - name: Publier dans le dépôt public des mises à jour
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "Secret RELEASES_TOKEN absent : publication publique sautée."
+            exit 0
+          fi
+          gh release create "v3.0.${{ github.run_number }}" NexusAI-Rangement.apk \
+            -R "${{ github.repository_owner }}/NexusAI-Rangement-releases" \
+            --title "NexusAI Rangement v3.0.${{ github.run_number }}" \
+            --notes-file notes.txt
