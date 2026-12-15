@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NexusAI" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/magenta</item>
+        <item name="android:colorAccent">@color/magenta</item>
+        <item name="android:windowBackground">@color/noir</item>
+        <item name="android:statusBarColor">@color/noir</item>
+        <item name="android:navigationBarColor">@color/noir</item>
+        <item name="android:textColor">@color/texte</item>
+    </style>
+</resources>

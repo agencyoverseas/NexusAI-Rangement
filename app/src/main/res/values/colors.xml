@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="noir">#0A0A0C</color>
+    <color name="carte">#17171A</color>
+    <color name="magenta">#B517C7</color>
+    <color name="texte">#F2F2F4</color>
+</resources>
