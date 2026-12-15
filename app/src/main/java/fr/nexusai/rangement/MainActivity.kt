@@ -258,13 +258,17 @@ class MainActivity : Activity() {
     /** Carte de progression avec Pause / Reprendre, Annuler et « Continuer en arrière-plan ». */
     fun blocTravail(col: LinearLayout) {
         val c = carte(col, vedette = true)
-        c.gravity = Gravity.CENTER_HORIZONTAL
-        c.addView(texte(Travail.titre, 16f, Couleurs.TEXTE, gras = true).apply { gravity = Gravity.CENTER })
-        val a = AnneauProgression(this)
-        c.addView(a, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14); bottomMargin = dp(10) })
-        val etatTv = texte("", 13f, Couleurs.LILAS, gras = true).apply { gravity = Gravity.CENTER }
+        // la carte occupe toute la hauteur disponible, contenu centré
+        c.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f)
+        c.gravity = Gravity.CENTER
+        c.setPadding(dp(18), dp(24), dp(18), dp(24))
+        c.addView(texte(Travail.titre, 19f, Couleurs.TEXTE, gras = true).apply { gravity = Gravity.CENTER })
+        val taille = ((resources.displayMetrics.widthPixels / resources.displayMetrics.density) * 0.62f).toInt().coerceIn(180, 300)
+        val a = AnneauProgression(this, taille)
+        c.addView(a, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(28); bottomMargin = dp(22) })
+        val etatTv = texte("", 15f, Couleurs.LILAS, gras = true).apply { gravity = Gravity.CENTER }
         c.addView(etatTv)
-        val fichierTv = texte("", 12.5f, Couleurs.GRIS).apply { gravity = Gravity.CENTER; maxLines = 2; setPadding(0, dp(4), 0, dp(8)) }
+        val fichierTv = texte("", 13f, Couleurs.GRIS).apply { gravity = Gravity.CENTER; maxLines = 3; minLines = 3; setPadding(0, dp(6), 0, dp(20)) }
         c.addView(fichierTv)
         val chiffres = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val vus = mini(t("Éléments vus", "Items seen"), "0", Couleurs.TEXTE)
@@ -274,6 +278,8 @@ class MainActivity : Activity() {
         chiffres.addView(trouve, poids()); chiffres.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))
         chiffres.addView(reste, poids())
         c.addView(chiffres, lp())
+        val dureeTv = texte("", 12.5f, Couleurs.GRIS).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, dp(6)) }
+        c.addView(dureeTv, lp())
 
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val pause = boutonContour(if (Travail.enPause) t("▶  Reprendre", "▶  Resume") else t("❚❚  Pause", "❚❚  Pause")) {}
@@ -284,11 +290,11 @@ class MainActivity : Activity() {
         val annuler = boutonContour(t("✕  Annuler", "✕  Cancel")) {
             confirmer(t("Annuler ?", "Cancel?"), t("Le travail s'arrête. Rien n'a été modifié pendant l'analyse.", "The task stops. Nothing was changed during the scan.")) { Travail.annuler() }
         }.apply { background = cadre(Color.TRANSPARENT, 12, Couleurs.ROUGE); setTextColor(0xFFFF8A8E.toInt()) }
-        btns.addView(pause, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { rightMargin = dp(6); topMargin = dp(10) })
-        btns.addView(annuler, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { leftMargin = dp(6); topMargin = dp(10) })
+        btns.addView(pause, LinearLayout.LayoutParams(0, dp(54), 1f).apply { rightMargin = dp(6); topMargin = dp(14) })
+        btns.addView(annuler, LinearLayout.LayoutParams(0, dp(54), 1f).apply { leftMargin = dp(6); topMargin = dp(14) })
         c.addView(btns, lp())
-        c.addView(texte(t("Continuer en arrière-plan", "Continue in background"), 14f, Couleurs.LILAS).apply {
-            gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(4))
+        c.addView(texte(t("Continuer en arrière-plan", "Continue in background"), 15f, Couleurs.LILAS, gras = true).apply {
+            gravity = Gravity.CENTER; setPadding(0, dp(20), 0, dp(4))
             setOnClickListener { toast(t("Une notification te préviendra à la fin.", "A notification will tell you when it's done.")); moveTaskToBack(true) }
         })
 
@@ -300,6 +306,8 @@ class MainActivity : Activity() {
                 (vus.getChildAt(1) as TextView).text = String.format(Locale.FRANCE, "%,d / %,d", Travail.fait, Travail.total)
                 (trouve.getChildAt(1) as TextView).text = Travail.trouve.ifEmpty { "—" }
                 (reste.getChildAt(1) as TextView).text = Travail.restant?.let { s -> if (s >= 60) "${s / 60} min" else "$s s" } ?: "—"
+                val ecoule = if (Travail.debut > 0) (System.currentTimeMillis() - Travail.debut) / 1000 else 0
+                dureeTv.text = t("Temps écoulé : ", "Elapsed: ") + (if (ecoule >= 60) "${ecoule / 60} min ${ecoule % 60} s" else "$ecoule s")
                 if (Travail.actif) main.postDelayed(this, 400)
             }
         }

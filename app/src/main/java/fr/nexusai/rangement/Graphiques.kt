@@ -157,7 +157,7 @@ class Courbe(ctx: Context) : GraphiqueAnime(ctx) {
 }
 
 /** Anneau de progression pendant l'analyse. */
-class AnneauProgression(ctx: Context) : View(ctx) {
+class AnneauProgression(ctx: Context, private val tailleDp: Int = 150) : View(ctx) {
     var pourcent = 0f
         set(v) { field = v; invalidate() }
     private val d = ctx.resources.displayMetrics.density
@@ -165,19 +165,19 @@ class AnneauProgression(ctx: Context) : View(ctx) {
     private val pt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Couleurs.TEXTE; textAlign = Paint.Align.CENTER; isFakeBoldText = true }
 
     override fun onMeasure(w: Int, h: Int) {
-        val s = (150 * d).toInt(); setMeasuredDimension(s, s)
+        val s = (tailleDp * d).toInt(); setMeasuredDimension(s, s)
     }
 
     override fun onDraw(c: Canvas) {
-        val ep = 12 * d
+        val ep = 12 * d * tailleDp / 150f
         p.strokeWidth = ep
         val r = RectF(ep, ep, width - ep, height - ep)
         p.shader = null; p.color = Couleurs.BORD
         c.drawArc(r, 0f, 360f, false, p)
         p.shader = LinearGradient(0f, 0f, width.toFloat(), height.toFloat(), Couleurs.MAGENTA, Couleurs.ROSE, Shader.TileMode.CLAMP)
         c.drawArc(r, -90f, 360f * pourcent / 100f, false, p)
-        pt.textSize = 30 * d
-        c.drawText("${pourcent.toInt()}%", width / 2f, height / 2f + 10 * d, pt)
+        pt.textSize = 30 * d * tailleDp / 150f
+        c.drawText("${pourcent.toInt()}%", width / 2f, height / 2f + pt.textSize / 3f, pt)
     }
 }
 
