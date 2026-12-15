@@ -28,7 +28,7 @@ fun MainActivity.ecranFichiers() {
     // outils
     val outils = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
     listOf(
-        Triple("◉", t("Ranger", "Sort"), { sous { ecranRanger() } }),
+        Triple("◉", t("Ranger", "Sort"), { ouvrir(MainActivity.Onglet.RANGER) }),
         Triple("?", t("À classer", "To sort"), { sous { ecranAClasser() } }),
         Triple("▤", t("Gros fichiers", "Big files"), { sous { ecranGrosFichiers() } }),
         Triple("▣", t("Captures", "Screenshots"), { sous { ecranCaptures() } }),

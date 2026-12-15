@@ -83,9 +83,28 @@ fun MainActivity.ecranAccueil() {
     jauge(v, t("Stockage", "Storage"), "${Donnees.taille(utilise)} / ${Donnees.taille(e.total)}", pcSto, Couleurs.MAGENTA)
     jauge(v, t("Batterie", "Battery"), "${batt.niveau} % · ${batt.sante} · ${batt.temperature} °C", batt.niveau, Couleurs.VERT)
 
-    deuxBoutons(col, pilule(t("⚡ Booster", "⚡ Boost")) { sous { ecranBoost() } }, boutonContour(t("✦ Nettoyer", "✦ Clean")) { ouvrir(MainActivity.Onglet.NETTOYER) })
-    ligne(col, "◉", t("Ranger mon téléphone", "Sort my phone"), t("Musique par genre, photos par mois, téléchargements par type", "Music by genre, photos by month, downloads by type"), "›") { sous { ecranRanger() } }
-        .apply { background = cadre(0xFF231628.toInt(), 16, Couleurs.ROSE) }
+    // 4 gros boutons
+    val gros = listOf(
+        Triple(Icone.RANGER, t("Ranger", "Sort"), { ouvrir(MainActivity.Onglet.RANGER) }),
+        Triple(Icone.ETOILE, t("Nettoyer", "Clean"), { ouvrir(MainActivity.Onglet.NETTOYER) }),
+        Triple(Icone.ECLAIR, t("Booster", "Boost"), { sous { ecranBoost() } }),
+        Triple(Icone.DOUBLONS, t("Doublons", "Duplicates"), { sous { ecranDoublons() } })
+    )
+    gros.chunked(2).forEach { paire ->
+        val l = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        paire.forEachIndexed { i, (ic, nom, clic) ->
+            val b = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+                background = if (i == 0 && nom == t("Ranger", "Sort")) degradeRond() else cadre(Couleurs.CARTE, 18, Couleurs.MAGENTA)
+                setOnClickListener { clic() }
+                contentDescription = nom
+            }
+            b.addView(Icone(this, ic, Couleurs.TEXTE, 34), LinearLayout.LayoutParams(dp(34), dp(34)))
+            b.addView(texte(nom, 16f, Couleurs.TEXTE, gras = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(8), 0, 0) })
+            l.addView(b, LinearLayout.LayoutParams(0, dp(110), 1f).apply { if (i == 0) rightMargin = dp(5) else leftMargin = dp(5) })
+        }
+        col.addView(l, lp().apply { bottomMargin = dp(10) })
+    }
 
     // --- tuiles
     val grille = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -175,7 +194,7 @@ fun MainActivity.ecranGrosFichiers() {
 
 fun MainActivity.ecranRanger() {
     val col = page()
-    entete(col, t("Ranger", "Sort"), t("Choisis quoi ranger, analyse, puis applique.", "Pick what to sort, scan, then apply."), retour = true)
+    entete(col, t("Ranger", "Sort"), t("Choisis quoi ranger, analyse, puis applique.", "Pick what to sort, scan, then apply."), retour = sousEcran)
     if (Travail.actif) { blocTravail(col); return }
 
     EtatRanger.messageFin?.let { fin ->

@@ -216,6 +216,9 @@ class Icone(ctx: Context, private val chemin: String, private val couleur: Int, 
         const val APPLIS = "M4 4h7v7h-7zM13 4h7v7h-7zM4 13h7v7h-7zM13 13h7v7h-7z"
         const val DOSSIER = "M3 6H9L11 8H21V19H3Z"
         const val MENU = "M4 7h16M4 12h16M4 17h16"
+        const val RANGER = "M4 4H20V10H4ZM4 14H20V20H4ZM10 7H14M10 17H14"
+        const val ECLAIR = "M13 3L5 14H12L11 21L19 10H12Z"
+        const val DOUBLONS = "M8 8H20V20H8ZM4 4H16V8M4 4V16H8"
         const val RETOUR = "M15 5l-7 7 7 7"
     }
     private val d = ctx.resources.displayMetrics.density

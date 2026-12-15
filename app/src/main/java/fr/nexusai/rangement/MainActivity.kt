@@ -43,7 +43,7 @@ import java.util.Locale
  */
 class MainActivity : Activity() {
 
-    enum class Onglet { ACCUEIL, NETTOYER, APPLIS, FICHIERS, PLUS }
+    enum class Onglet { ACCUEIL, RANGER, NETTOYER, APPLIS, FICHIERS, PLUS }
 
     companion object {
         const val CODE_DOSSIER = 42
@@ -153,6 +153,7 @@ class MainActivity : Activity() {
         dessinerOnglets()
         when (o) {
             Onglet.ACCUEIL -> ecranAccueil()
+            Onglet.RANGER -> ecranRanger()
             Onglet.NETTOYER -> ecranNettoyer()
             Onglet.APPLIS -> ecranApplis()
             Onglet.FICHIERS -> ecranFichiers()
@@ -179,7 +180,7 @@ class MainActivity : Activity() {
         if (pile.isEmpty()) {
             dessinerOnglets()
             when (onglet) {
-                Onglet.ACCUEIL -> ecranAccueil(); Onglet.NETTOYER -> ecranNettoyer(); Onglet.APPLIS -> ecranApplis()
+                Onglet.ACCUEIL -> ecranAccueil(); Onglet.RANGER -> ecranRanger(); Onglet.NETTOYER -> ecranNettoyer(); Onglet.APPLIS -> ecranApplis()
                 Onglet.FICHIERS -> ecranFichiers(); Onglet.PLUS -> ecranPlus()
             }
         } else pile.last().invoke()
@@ -191,6 +192,7 @@ class MainActivity : Activity() {
         barreOnglets.removeAllViews()
         val defs = listOf(
             Triple(Onglet.ACCUEIL, Icone.ACCUEIL, t("Accueil", "Home")),
+            Triple(Onglet.RANGER, Icone.RANGER, t("Ranger", "Sort")),
             Triple(Onglet.NETTOYER, Icone.ETOILE, t("Nettoyer", "Clean")),
             Triple(Onglet.APPLIS, Icone.APPLIS, t("Applis", "Apps")),
             Triple(Onglet.FICHIERS, Icone.DOSSIER, t("Fichiers", "Files")),
@@ -207,7 +209,7 @@ class MainActivity : Activity() {
             }
             item.addView(Icone(this, ic, if (actif) Couleurs.ROSE else Couleurs.GRIS, 24), LinearLayout.LayoutParams(dp(24), dp(24)))
             item.addView(TextView(this).apply {
-                text = nom; textSize = 10.5f; gravity = Gravity.CENTER
+                text = nom; textSize = 10f; gravity = Gravity.CENTER; maxLines = 1
                 setTextColor(if (actif) Couleurs.TEXTE else Couleurs.GRIS)
                 if (actif) typeface = Typeface.DEFAULT_BOLD
             })
