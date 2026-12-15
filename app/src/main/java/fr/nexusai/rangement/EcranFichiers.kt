@@ -172,6 +172,15 @@ fun MainActivity.actionsFichiers(fichiers: List<File>) {
     val opts = ArrayList<Pair<String, () -> Unit>>()
     if (un && f0.isFile) opts.add(t("Ouvrir", "Open") to { ouvrirFichier(f0) })
     if (fichiers.all { it.isFile }) opts.add(t("Partager", "Share") to { partager(fichiers) })
+    if (un && f0.isFile && f0.extension.equals("apk", true)) opts.add(t("Installer avec NexusAI", "Install with NexusAI") to {
+        if (!packageManager.canRequestPackageInstalls()) {
+            toast(t("Autorise « Installer des applis inconnues » pour NexusAI, puis réessaie.", "Allow \"Install unknown apps\" for NexusAI, then try again."))
+            startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName")))
+        } else {
+            toast(t("Préparation de l'installation…", "Preparing install…"))
+            Thread { Applis.installerApk(this, f0) }.start()
+        }
+    })
     opts.add(t("Déplacer vers…", "Move to…") to { choisirDestination(fichiers, deplacer = true) })
     opts.add(t("Copier vers…", "Copy to…") to { choisirDestination(fichiers, deplacer = false) })
     if (un) opts.add(t("Renommer", "Rename") to {

@@ -458,6 +458,24 @@ object Applis {
         } catch (e: Exception) { false }
     }
 
+    /** Installe un APK via l'installateur d'Android ; en cas de refus, le motif exact s'affiche. */
+    fun installerApk(ctx: Context, f: java.io.File): Boolean = try {
+        val pi = ctx.packageManager.packageInstaller
+        val id = pi.createSession(PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL))
+        pi.openSession(id).use { session ->
+            session.openWrite("base.apk", 0, f.length()).use { out -> f.inputStream().use { it.copyTo(out) }; session.fsync(out) }
+            val intent = Intent(ctx, RecepteurActions::class.java).setAction(RecepteurActions.INSTALLATION)
+            val pend = PendingIntent.getBroadcast(ctx, id, intent, PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            session.commit(pend.intentSender)
+        }
+        true
+    } catch (e: Exception) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            android.widget.Toast.makeText(ctx, t("Installation impossible : ", "Install failed: ") + e.message, android.widget.Toast.LENGTH_LONG).show()
+        }
+        false
+    }
+
     /** Applis à bloquer conseillées : pas ouvertes depuis 30 j, ou au démarrage et gourmandes. */
     fun conseils(liste: List<InfoAppli>): List<InfoAppli> = liste.filter {
         !it.systeme && it.active && !it.bloquee && it.pkg !in Prefs.listeBlanche && (it.inutile || (it.demarrage && it.ram > 150L * 1048576))

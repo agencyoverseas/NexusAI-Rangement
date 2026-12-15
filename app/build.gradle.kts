@@ -51,6 +51,10 @@ android {
             storePassword = "nexusai2026"
             keyAlias = "nexusai"
             keyPassword = "nexusai2026"
+            // v1 + v2 + v3 : certains installateurs (Xiaomi/HyperOS) refusent un APK signé en v2 seul
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
         }
     }
 

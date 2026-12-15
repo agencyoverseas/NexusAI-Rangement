@@ -183,9 +183,9 @@ class RecepteurActions : BroadcastReceiver() {
                     confirmer?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     if (confirmer != null) ctx.startActivity(confirmer)
                 } else if (st == PackageInstaller.STATUS_SUCCESS) {
-                    Toast.makeText(ctx, t("Appli réinstallée", "App reinstalled"), Toast.LENGTH_LONG).show()
+                    Toast.makeText(ctx, t("Appli installée ✓", "App installed ✓"), Toast.LENGTH_LONG).show()
                 } else if (st != -999) {
-                    Toast.makeText(ctx, t("Réinstallation impossible : ", "Reinstall failed: ") + (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: ""), Toast.LENGTH_LONG).show()
+                    Toast.makeText(ctx, t("Installation refusée (code $st) : ", "Install refused (code $st): ") + (intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE) ?: ""), Toast.LENGTH_LONG).show()
                 }
             }
         }
