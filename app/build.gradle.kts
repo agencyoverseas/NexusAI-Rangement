@@ -25,6 +25,25 @@ android {
         buildConfig = true
     }
 
+    // Deux applis depuis le même code : « standard » (projet de travail) et « pro » (tout débloqué),
+    // installables côte à côte sur le même téléphone.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("standard") {
+            dimension = "edition"
+            resValue("string", "app_name", "NexusAI Rangement")
+            buildConfigField("boolean", "PRO", "false")
+            buildConfigField("String", "APK_NOM", "\"NexusAI-Rangement.apk\"")
+        }
+        create("pro") {
+            dimension = "edition"
+            applicationIdSuffix = ".pro"
+            resValue("string", "app_name", "NexusAI Rangement Pro")
+            buildConfigField("boolean", "PRO", "true")
+            buildConfigField("String", "APK_NOM", "\"NexusAI-Rangement-Pro.apk\"")
+        }
+    }
+
     signingConfigs {
         // Clé fixe incluse dans le projet : chaque nouvelle version s'installe par-dessus l'ancienne.
         create("nexusai") {

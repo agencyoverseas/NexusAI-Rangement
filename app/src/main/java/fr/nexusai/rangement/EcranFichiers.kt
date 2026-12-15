@@ -291,7 +291,7 @@ fun MainActivity.ecranCaptures() {
 
 fun MainActivity.ecranCompresser() {
     val col = page()
-    entete(col, t("Compresser", "Compress") + " · PRO", t("Photos et vidéos lourdes, sans perte visible", "Heavy photos and videos, no visible loss"), retour = true)
+    entete(col, pro(t("Compresser", "Compress")), t("Photos et vidéos lourdes, sans perte visible", "Heavy photos and videos, no visible loss"), retour = true)
     if (Travail.actif) { blocTravail(col); return }
     val l = Outils.aCompresser()
     if (l.isEmpty()) { carte(col).addView(texte(t("Rien de lourd à compresser.", "Nothing heavy to compress."), 14f, Couleurs.TEXTE)); return }

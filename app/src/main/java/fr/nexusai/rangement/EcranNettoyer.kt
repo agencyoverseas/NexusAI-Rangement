@@ -152,7 +152,7 @@ fun MainActivity.ecranDoublons() {
             Doublons.MUSIQUE -> t("Même artiste + même titre : garde la meilleure qualité (FLAC > 320 kb/s…).", "Same artist + title: keeps the best quality.")
             else -> t("Photos floues, et captures d'écran classées par appli.", "Blurry photos, and screenshots grouped by app.")
         }, 13.5f, Couleurs.TEXTE))
-        if (cle == Doublons.SIMILAIRES || cle == Doublons.FLOUES) c.addView(texte("PRO", 11f, Couleurs.ROSE, gras = true).apply { setPadding(0, dp(6), 0, 0) })
+        if (!BuildConfig.PRO && (cle == Doublons.SIMILAIRES || cle == Doublons.FLOUES)) c.addView(texte("PRO", 11f, Couleurs.ROSE, gras = true).apply { setPadding(0, dp(6), 0, 0) })
         boutonPlein(col, t("Lancer la recherche", "Start search")) { chercherDoublons(cle) }
         return
     }

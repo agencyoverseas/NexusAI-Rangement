@@ -337,13 +337,13 @@ fun MainActivity.ecranBoost() {
 
     section(col, t("Automatique", "Automatic"))
     val c = carte(col)
-    interrupteur(c, t("Mode Jeu", "Game mode") + "  · PRO", t("Boost, animations coupées, notifications en pause", "Boost, animations off, notifications paused"), Prefs.modeJeu) { on ->
+    interrupteur(c, pro(t("Mode Jeu", "Game mode")), t("Boost, animations coupées, notifications en pause", "Boost, animations off, notifications paused"), Prefs.modeJeu) { on ->
         Thread { val m = Outils.modeJeu(this, on); runOnUiThread { toast(if (on) m.ifEmpty { t("Mode Jeu activé", "Game mode on") } else t("Mode Jeu désactivé", "Game mode off")); rafraichir() } }.start()
     }
     interrupteur(c, t("Réduire les animations", "Reduce animations"), t("Le téléphone paraît plus rapide", "The phone feels faster"), Prefs.animationsReduites) { on ->
         if (!Outils.animations(on)) { sous { ecranShizuku() } } else rafraichir()
     }
-    c.addView(texte(t("Boost auto quand la RAM dépasse :", "Auto boost when RAM goes over:") + "  · PRO", 13.5f, Couleurs.TEXTE).apply { setPadding(0, dp(10), 0, dp(6)) })
+    c.addView(texte(pro(t("Boost auto quand la RAM dépasse :", "Auto boost when RAM goes over:")), 13.5f, Couleurs.TEXTE).apply { setPadding(0, dp(10), 0, dp(6)) })
     puces(c, listOf("0" to t("Jamais", "Never"), "75" to "75 %", "85" to "85 %", "90" to "90 %"), Prefs.seuilBoost.toString()) { Prefs.seuilBoost = it.toInt(); rafraichir() }
 
     // applis au démarrage

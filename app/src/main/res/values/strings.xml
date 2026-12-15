@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">NexusAI Rangement</string>
     <string name="widget_desc">RAM, stockage, Boost et Nettoyer en un appui</string>
 </resources>

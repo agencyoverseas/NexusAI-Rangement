@@ -23,16 +23,20 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Construire l'APK
-        run: gradle :app:assembleDebug --no-daemon --stacktrace
+      - name: Construire les deux APK (standard + Pro)
+        run: gradle :app:assembleStandardDebug :app:assembleProDebug --no-daemon --stacktrace
 
       - name: Renommer
-        run: cp app/build/outputs/apk/debug/app-debug.apk NexusAI-Rangement.apk
+        run: |
+          cp app/build/outputs/apk/standard/debug/app-standard-debug.apk NexusAI-Rangement.apk
+          cp app/build/outputs/apk/pro/debug/app-pro-debug.apk NexusAI-Rangement-Pro.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: NexusAI-Rangement-apk
-          path: NexusAI-Rangement.apk
+          path: |
+            NexusAI-Rangement.apk
+            NexusAI-Rangement-Pro.apk
 
       # Le message du commit devient la liste des nouveautés affichée dans l'appli.
       # Mettre [obligatoire] dans le message force la mise à jour.
@@ -49,7 +53,9 @@ jobs:
           tag_name: v3.0.${{ github.run_number }}
           name: NexusAI Rangement v3.0.${{ github.run_number }}
           body_path: notes.txt
-          files: NexusAI-Rangement.apk
+          files: |
+            NexusAI-Rangement.apk
+            NexusAI-Rangement-Pro.apk
 
       # Copie dans le dépôt public NexusAI-Rangement-releases : c'est là que l'appli cherche ses mises à jour.
       # Nécessite le secret RELEASES_TOKEN (sinon l'étape est sautée).
@@ -61,7 +67,7 @@ jobs:
             echo "Secret RELEASES_TOKEN absent : publication publique sautée."
             exit 0
           fi
-          gh release create "v3.0.${{ github.run_number }}" NexusAI-Rangement.apk \
+          gh release create "v3.0.${{ github.run_number }}" NexusAI-Rangement.apk NexusAI-Rangement-Pro.apk \
             -R "${{ github.repository_owner }}/NexusAI-Rangement-releases" \
             --title "NexusAI Rangement v3.0.${{ github.run_number }}" \
             --notes-file notes.txt

@@ -41,7 +41,7 @@ object EtatRanger {
 
 fun MainActivity.ecranAccueil() {
     val col = page()
-    entete(col, "NexusAI Rangement", t("Analyse. Range. Libère.", "Scan. Sort. Free up."))
+    entete(col, getString(R.string.app_name), t("Analyse. Range. Libère.", "Scan. Sort. Free up."))
 
     // bannière de mise à jour
     MiseAJour.disponible?.let { v ->
@@ -84,6 +84,8 @@ fun MainActivity.ecranAccueil() {
     jauge(v, t("Batterie", "Battery"), "${batt.niveau} % · ${batt.sante} · ${batt.temperature} °C", batt.niveau, Couleurs.VERT)
 
     deuxBoutons(col, pilule(t("⚡ Booster", "⚡ Boost")) { sous { ecranBoost() } }, boutonContour(t("✦ Nettoyer", "✦ Clean")) { ouvrir(MainActivity.Onglet.NETTOYER) })
+    ligne(col, "◉", t("Ranger mon téléphone", "Sort my phone"), t("Musique par genre, photos par mois, téléchargements par type", "Music by genre, photos by month, downloads by type"), "›") { sous { ecranRanger() } }
+        .apply { background = cadre(0xFF231628.toInt(), 16, Couleurs.ROSE) }
 
     // --- tuiles
     val grille = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }

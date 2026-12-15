@@ -45,7 +45,7 @@ object MiseAJour {
         var url = ""; var taille = 0L
         if (assets != null) for (i in 0 until assets.length()) {
             val a = assets.getJSONObject(i)
-            if (a.optString("name").endsWith(".apk")) { url = a.optString("browser_download_url"); taille = a.optLong("size"); break }
+            if (a.optString("name") == BuildConfig.APK_NOM) { url = a.optString("browser_download_url"); taille = a.optLong("size"); break }
         }
         val notes = o.optString("body").replace("[obligatoire]", "", ignoreCase = true).trim()
         val v = Version(code, tag.removePrefix("v"), notes, o.optString("body").contains("[obligatoire]", ignoreCase = true), url, taille)

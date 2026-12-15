@@ -18,13 +18,20 @@ object EtatPlus {
 
 fun MainActivity.ecranPlus() {
     val col = page()
-    entete(col, t("Plus", "More"), "v${BuildConfig.VERSION_NAME}")
+    entete(col, t("Plus", "More"), getString(R.string.app_name) + " v${BuildConfig.VERSION_NAME}")
 
     // carte Pro
     val pro = carte(col, vedette = true)
-    pro.addView(texte("NexusAI Rangement Pro", 16f, Couleurs.TEXTE, gras = true))
-    pro.addView(texte(t("Bientôt : boost auto + widget, Mode Jeu, nettoyage programmé, rapport mensuel, photos similaires et floues, compression, coffre-fort, rapport sécurité. Tout est débloqué pendant la phase de test.",
-        "Coming: auto boost + widget, Game mode, scheduled cleaning, monthly report, similar/blurry photos, compression, safe, security report. Everything is unlocked during testing."), 12.5f, 0xFFC9C9D1.toInt()).apply { setPadding(0, dp(4), 0, 0) })
+    if (BuildConfig.PRO) {
+        pro.addView(texte(t("✓ Édition Pro : tout est débloqué", "✓ Pro edition: everything unlocked"), 16f, Couleurs.VERT, gras = true))
+        pro.addView(texte(t("Boost auto + widget, Mode Jeu, nettoyage programmé, rapport mensuel, photos similaires et floues, compression, coffre-fort, rapport sécurité.",
+            "Auto boost + widget, Game mode, scheduled cleaning, monthly report, similar/blurry photos, compression, safe, security report."), 12.5f, 0xFFC9C9D1.toInt()).apply { setPadding(0, dp(4), 0, 0) })
+        if (!Shell.actif()) pro.addView(texte(t("Démarre Shizuku pour activer aussi les caches, la RAM, le démarrage et les permissions.", "Start Shizuku to also enable caches, RAM, startup and permissions."), 12.5f, 0xFFE0B13A.toInt()).apply { setPadding(0, dp(6), 0, 0) })
+    } else {
+        pro.addView(texte("NexusAI Rangement Pro", 16f, Couleurs.TEXTE, gras = true))
+        pro.addView(texte(t("Bientôt : boost auto + widget, Mode Jeu, nettoyage programmé, rapport mensuel, photos similaires et floues, compression, coffre-fort, rapport sécurité. Tout est débloqué pendant la phase de test.",
+            "Coming: auto boost + widget, Game mode, scheduled cleaning, monthly report, similar/blurry photos, compression, safe, security report. Everything is unlocked during testing."), 12.5f, 0xFFC9C9D1.toInt()).apply { setPadding(0, dp(4), 0, 0) })
+    }
 
     section(col, t("Contrôle", "Control"))
     ligne(col, if (Shell.actif()) "◆" else "◇", t("Contrôle total (Shizuku)", "Full control (Shizuku)"), if (Shell.actif()) t("Actif", "Active") else t("Non actif : mode limité", "Inactive: limited mode"), "›",
@@ -35,10 +42,10 @@ fun MainActivity.ecranPlus() {
     ligne(col, "▮", t("Batterie", "Battery"), t("Santé, température, applis qui la vident", "Health, temperature, draining apps"), "›") { sous { ecranBatterie() } }
     ligne(col, "◎", t("Gestion des permissions", "Permission manager"), t("Qui a accès au micro, à la caméra, à ta position…", "Who can use mic, camera, location…"), "›") { sous { ecranPermissions() } }
     ligne(col, "🔕", t("Bloqueur de notifications", "Notification blocker"), t("Coupe les applis qui te dérangent", "Mute apps that bother you"), "›") { sous { ecranNotifs() } }
-    ligne(col, "🔒", t("Coffre-fort", "Safe") + " · PRO", t("Cache des fichiers derrière un code", "Hide files behind a PIN"), "›") { sous { ecranCoffreFort() } }
+    ligne(col, "🔒", pro(t("Coffre-fort", "Safe")), t("Cache des fichiers derrière un code", "Hide files behind a PIN"), "›") { sous { ecranCoffreFort() } }
     ligne(col, "⌖", t("Mouchards", "Trackers"), t("Traqueurs publicitaires dans tes applis", "Ad trackers in your apps"), "›") { sous { ecranMouchards() } }
-    ligne(col, "⚠", t("Rapport sécurité", "Security report") + " · PRO", t("Applis crackées, hors store, outils de patch", "Cracked apps, sideloaded, patch tools"), "›") { sous { ecranRapportSecurite() } }
-    ligne(col, "◔", t("Rapport du mois", "Monthly report") + " · PRO", t("Espace libéré, applis bloquées, boosts", "Space freed, apps blocked, boosts"), "›") { sous { ecranRapportMensuel() } }
+    ligne(col, "⚠", pro(t("Rapport sécurité", "Security report")), t("Applis crackées, hors store, outils de patch", "Cracked apps, sideloaded, patch tools"), "›") { sous { ecranRapportSecurite() } }
+    ligne(col, "◔", pro(t("Rapport du mois", "Monthly report")), t("Espace libéré, applis bloquées, boosts", "Space freed, apps blocked, boosts"), "›") { sous { ecranRapportMensuel() } }
     ligne(col, "🗑", t("« À supprimer »", "Recycle bin"), Donnees.taille(Corbeille.taille()), "›") { sous { ecranCorbeille() } }
     ligne(col, "↻", t("Historique des rangements", "Sorting history"), null, "›") { sous { ecranHistorique() } }
 

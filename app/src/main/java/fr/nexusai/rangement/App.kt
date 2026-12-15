@@ -79,3 +79,6 @@ object L {
 }
 
 fun t(fr: String, en: String) = if (L.en) en else fr
+
+/** Étiquette « · PRO » affichée seulement dans l'appli standard. */
+fun pro(s: String) = if (BuildConfig.PRO) s else "$s · PRO"
